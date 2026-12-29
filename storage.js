@@ -2,7 +2,7 @@
 const STORE='araujo-cardapio-pages-v1';
 function getStore(){try{const raw=localStorage.getItem(STORE);return raw?JSON.parse(raw):{menus:{},changes:{}}}catch{throw new Error('Armazenamento do navegador indisponível. Use uma janela normal, não privada.')}}
 function putStore(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch{throw new Error('Não foi possível salvar no aparelho. Verifique o armazenamento do navegador.')}}
-function localCatalog(s){const map=new Map(SEED.catalog.map(d=>[d.id,{...d,hidden:false}]));for(const [id,d] of Object.entries(s.changes||{})){map.set(id,{...map.get(id),...d,count:map.get(id)?.count||0})}return Array.from(map.values())}
+function localCatalog(s){const map=new Map(SEED.catalog.map(d=>[d.id,{...d,hidden:false}]));for(const [id,d] of Object.entries(s.changes||{})){if(Object.hasOwn(SEED.aliases,id))continue;map.set(id,{...map.get(id),...d,count:map.get(id)?.count||0})}return Array.from(map.values())}
 function localSaved(s){return Object.values(s.menus||{}).map(m=>({date:m.date})).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,180)}
 async function api(path,options={}){
   const s=getStore(),u=new URL(path,location.origin),p=options.body?JSON.parse(options.body):null;
