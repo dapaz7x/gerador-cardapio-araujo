@@ -1,7 +1,8 @@
 # Gerador de Cardápio Araújo Brant
 Ferramenta para montar a imagem do almoço mantendo o modelo original da padaria, sem tema natalino.
 
-- 97 pratos e 37 cardápios históricos (20/11 a 29/12/2026).
+- 79 pratos e 37 cardápios históricos (20/11 a 29/12/2026).
+- Quatro pratos pré-selecionados em novos cardápios: espetinho de frango, batata frita, ovos fritos e saladas variadas.
 - Seleção por categoria, pesquisa, base frequente e reaproveitamento.
 - Cadastro e edição de pratos, rascunho, confirmação e exportação PNG.
 - Layout responsivo e compartilhamento nativo quando o dispositivo oferecer suporte.
