@@ -31,7 +31,7 @@
 <div class="searchrow"><input type="search" id="search" placeholder="Pesquisar prato…" autocomplete="off" aria-label="Pesquisar prato"><button id="addDish" class="primary">+ Cadastrar</button></div><div class="cats" id="categories"></div><div class="catalog" id="catalog"></div></section>
 <section class="card"><div class="row"><h2>Pratos selecionados</h2><span class="tag" id="count">4 pratos</span></div><p class="thin">Revise todos os itens. Clique no × para remover.</p><div class="selected-panel" id="selected"></div></section></div>
 <aside class="preview card" id="previewSection"><div class="preview-head"><h2>Prévia da arte</h2><select id="format" aria-label="Formato da imagem"><option value="original">Proporção original</option><option value="story">Status · 9:16 com margem</option></select></div>
-<p class="thin">Modelo original da padaria, sem tema natalino.</p><input type="hidden" id="theme" value="regular"><div class="artwrap" id="artwrap"><canvas id="art" width="1080" height="1920" aria-label="Prévia do cardápio"></canvas></div>
+<p class="thin">Modelo original da padaria, sem tema natalino. Sempre uma única imagem; a fonte se ajusta automaticamente.</p><input type="hidden" id="theme" value="regular"><div class="artwrap" id="artwrap"><canvas id="art" width="1080" height="1920" aria-label="Prévia do cardápio"></canvas></div>
 <div class="art-nav" id="pageNav" hidden><button id="prev">Anterior</button><span id="pageCount"></span><button id="next">Próxima</button></div>
 <div class="actionbar"><button id="save">Salvar rascunho</button><button class="primary" id="confirm">Confirmar cardápio</button><button class="gold big" id="download" disabled>Baixar imagem PNG</button><button class="big" id="share" disabled>Compartilhar imagem</button></div><p id="hint" class="footnote">A exportação fica disponível após confirmar os pratos. Nenhuma mensagem é enviada automaticamente.</p></aside></div>
 <div class="mobile-bar" id="mobileBar"><button id="goPratos">Pratos <span id="mobileCount">0</span></button><button class="primary" id="goPreview">Ver prévia</button></div><div class="footer">37 cardápios históricos de 20/11 a 29/12/2026 · Dados salvos neste aparelho. As sugestões não confirmam disponibilidade.</div></main>
@@ -121,27 +121,52 @@ function blankTemplate(theme){
 }
 const safeWidth=y=>y<830?383:326;
 const typeface='"Arial Black", Arial, sans-serif';
-function layoutItems(ctx,items,size){
- const pages=[];let page=[],y=234;const lh=Math.ceil(size*1.18), gap=Math.max(3,Math.round(size*.12),Math.min(15,Math.floor((740-items.length*(lh+3))/Math.max(items.length,1))));
+function layoutItems(ctx,items,size,gap){
+ const rows=[]; let y=234; const lh=size*1.18;
  ctx.font='900 '+size+'px '+typeface;
+ // All text occupies the original left-hand yellow area; near the steak panel
+ // the column narrows. No pages are ever created.
  for(const item of items){
-  // Width changes near the illustrated steak panel. Break at a word if needed.
-  let words=item.name.toLocaleUpperCase('pt-BR').split(/\s+/),line='',lines=[],lineY=y;
-  for(const word of words){let next=line?line+' '+word:word,max=safeWidth(lineY);
-   if(line&&ctx.measureText(next).width>max){lines.push(line);line=word;lineY+=lh}
-   else if(!line&&ctx.measureText(word).width>max){let piece='';for(const ch of word){if(piece&&ctx.measureText(piece+ch).width>max){lines.push(piece);lineY+=lh;piece=ch;max=safeWidth(lineY)}else piece+=ch}line=piece}
-   else line=next;
-  }if(line)lines.push(line);
-  let ht=lines.length*lh+gap;
-  if(y+ht>1032&&page.length){pages.push(page);page=[];y=234;
-   // On the new page the existing wrapping remains conservative.
+  const words=item.name.toLocaleUpperCase('pt-BR').trim().split(/\s+/).filter(Boolean);
+  const lines=[]; let line='',lineY=y;
+  const width=()=>safeWidth(lineY+lh)-2;
+  const emit=()=>{lines.push(line);line='';lineY+=lh};
+  for(let word of words){
+   while(word){
+    const candidate=line?line+' '+word:word;
+    if(ctx.measureText(candidate).width<=width()){line=candidate;break}
+    if(line){emit();continue}
+    let piece='';
+    for(const ch of word){
+     if(piece&&ctx.measureText(piece+ch).width>width())break;
+     piece+=ch;
+    }
+    if(!piece||ctx.measureText(piece).width>width())return null;
+    line=piece;word=word.slice(piece.length);
+    if(word)emit();
+   }
   }
-  page.push({lines,y,lh,size});y+=ht;
- }if(page.length||!pages.length)pages.push(page);return pages;
+  if(line)emit();
+  if(!lines.length)continue;
+  if(lineY>1032)return null;
+  rows.push({lines,y,lh,size}); y=lineY+gap;
+ }
+ return rows;
 }
 function makeLayouts(ctx){
  const items=CATS.flatMap(c=>[...selected.values()].filter(d=>d.category===c));
- let best=null,bestScore=Infinity;for(let size=34;size>=25;size--){let result=layoutItems(ctx,items,size),wraps=result.flat().reduce((n,r)=>n+r.lines.length-1,0),score=result.length*1000+wraps*2+(34-size);if(score<bestScore){best=result;bestScore=score}if(result.length===1&&wraps===0&&size>=32)break}return best;
+ // Prefer the largest font that fits with reasonable line spacing. Compact
+ // the gaps before shrinking again; even unusually long menus stay on one image.
+ for(let size=34;size>=1;size-=0.5){
+  const minGap=size*.10,maxGap=Math.min(15,size*.36);
+  for(const gap of [maxGap,(maxGap+minGap)/2,minGap]){
+   const result=layoutItems(ctx,items,size,gap);
+   if(result!==null)return [result];
+  }
+ }
+ // Defensive fallback for an unusually large locally customised catalogue.
+ let size=.5;
+ while(true){const result=layoutItems(ctx,items,size,size*.1);if(result!==null)return [result];size/=2}
 }
 function drawPreview(){
  preparedBlob=null; const frame=++artVersion; const canvas=$('art'),theme=$('theme').value||'regular',base=blankTemplate(theme);
@@ -152,7 +177,7 @@ function drawPreview(){
  let size=44;ctx.font='900 '+size+'px '+typeface;while(ctx.measureText(title).width>382&&size>23){size--;ctx.font='900 '+size+'px '+typeface}
  ctx.fillStyle='#080808';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(title,205,199);ctx.textAlign='left';
  if(!selected.size){ctx.fillStyle='#7c1d20';ctx.font='bold 24px Arial';ctx.fillText('Selecione os pratos',22,255)}
- else{for(const row of layouts[pageIndex]){ctx.fillStyle='#080808';ctx.font='900 '+row.size+'px '+typeface;let y=row.y;for(const line of row.lines){ctx.lineWidth=.55;ctx.strokeStyle='#080808';ctx.strokeText(line,12,y+row.size);ctx.fillText(line,12,y+row.size);y+=row.lh}}}
+ else{for(const row of layouts[pageIndex]){ctx.fillStyle='#080808';ctx.font='900 '+row.size+'px '+typeface;let y=row.y;for(const line of row.lines){ctx.lineWidth=Math.min(.55,row.size*.025);ctx.strokeStyle='#080808';ctx.strokeText(line,12,y+row.size);ctx.fillText(line,12,y+row.size);y+=row.lh}}}
  ctx.restore(); canvas.toBlob(b=>{if(frame===artVersion)preparedBlob=b},'image/png');
  $('pageNav').hidden=layouts.length<2;$('pageCount').textContent='Página '+(pageIndex+1)+' de '+layouts.length;$('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===layouts.length-1;$('download').textContent=layouts.length>1?'Baixar PNG · página '+(pageIndex+1):'Baixar imagem PNG';updateStatus()
 }
