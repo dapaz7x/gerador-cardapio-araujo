@@ -45,32 +45,14 @@
     {
       "name": "Carne cozida com legumes",
       "category": "Carnes bovinas",
-      "count": 6,
+      "count": 8,
       "id": "p008"
-    },
-    {
-      "name": "Carne cozida com cenoura",
-      "category": "Carnes bovinas",
-      "count": 1,
-      "id": "p009"
-    },
-    {
-      "name": "Carne cozida com batata",
-      "category": "Carnes bovinas",
-      "count": 1,
-      "id": "p010"
     },
     {
       "name": "Bife de boi",
       "category": "Carnes bovinas",
       "count": 8,
       "id": "p011"
-    },
-    {
-      "name": "Bife de boi acebolado",
-      "category": "Carnes bovinas",
-      "count": 5,
-      "id": "p012"
     },
     {
       "name": "Bife de boi à milanesa",
@@ -99,38 +81,14 @@
     {
       "name": "Costelão assado",
       "category": "Carnes bovinas",
-      "count": 3,
+      "count": 6,
       "id": "p017"
-    },
-    {
-      "name": "Costelão com mandioca",
-      "category": "Carnes bovinas",
-      "count": 2,
-      "id": "p018"
-    },
-    {
-      "name": "Costela assada",
-      "category": "Carnes bovinas",
-      "count": 1,
-      "id": "p019"
     },
     {
       "name": "Almôndegas",
       "category": "Carnes bovinas",
-      "count": 9,
+      "count": 11,
       "id": "p020"
-    },
-    {
-      "name": "Almôndegas ao molho",
-      "category": "Carnes bovinas",
-      "count": 1,
-      "id": "p021"
-    },
-    {
-      "name": "Almôndegas com batatas",
-      "category": "Carnes bovinas",
-      "count": 1,
-      "id": "p022"
     },
     {
       "name": "Rocambole de carne",
@@ -181,12 +139,6 @@
       "id": "p030"
     },
     {
-      "name": "Sobrecoxa frita",
-      "category": "Frango e peixe",
-      "count": 1,
-      "id": "p031"
-    },
-    {
       "name": "Isca de frango",
       "category": "Frango e peixe",
       "count": 5,
@@ -201,32 +153,14 @@
     {
       "name": "Espetinho de frango",
       "category": "Frango e peixe",
-      "count": 28,
+      "count": 33,
       "id": "p034"
-    },
-    {
-      "name": "Espetinho",
-      "category": "Frango e peixe",
-      "count": 4,
-      "id": "p035"
-    },
-    {
-      "name": "Espetinho frito",
-      "category": "Frango e peixe",
-      "count": 1,
-      "id": "p036"
     },
     {
       "name": "Strogonoff de frango",
       "category": "Frango e peixe",
       "count": 5,
       "id": "p037"
-    },
-    {
-      "name": "Strogonoff",
-      "category": "Frango e peixe",
-      "count": 3,
-      "id": "p038"
     },
     {
       "name": "Fricassê",
@@ -263,12 +197,6 @@
       "category": "Suínos e embutidos",
       "count": 9,
       "id": "p044"
-    },
-    {
-      "name": "Costelinha",
-      "category": "Suínos e embutidos",
-      "count": 3,
-      "id": "p045"
     },
     {
       "name": "Costelinha assada",
@@ -313,22 +241,10 @@
       "id": "p052"
     },
     {
-      "name": "Linguiça",
-      "category": "Suínos e embutidos",
-      "count": 1,
-      "id": "p053"
-    },
-    {
       "name": "Linguiça caseira",
       "category": "Suínos e embutidos",
-      "count": 2,
+      "count": 5,
       "id": "p054"
-    },
-    {
-      "name": "Linguiça caseira frita",
-      "category": "Suínos e embutidos",
-      "count": 2,
-      "id": "p055"
     },
     {
       "name": "Torresmo",
@@ -345,14 +261,8 @@
     {
       "name": "Macarrão à bolonhesa",
       "category": "Massas",
-      "count": 17,
+      "count": 24,
       "id": "p058"
-    },
-    {
-      "name": "Espaguete à bolonhesa",
-      "category": "Massas",
-      "count": 7,
-      "id": "p059"
     },
     {
       "name": "Espaguete ao molho branco",
@@ -391,15 +301,9 @@
       "id": "p065"
     },
     {
-      "name": "Lasanha",
-      "category": "Massas",
-      "count": 4,
-      "id": "p066"
-    },
-    {
       "name": "Lasanha à bolonhesa",
       "category": "Massas",
-      "count": 7,
+      "count": 11,
       "id": "p067"
     },
     {
@@ -409,15 +313,9 @@
       "id": "p068"
     },
     {
-      "name": "Panqueca",
-      "category": "Massas",
-      "count": 1,
-      "id": "p069"
-    },
-    {
       "name": "Panqueca de carne",
       "category": "Massas",
-      "count": 2,
+      "count": 3,
       "id": "p070"
     },
     {
@@ -453,14 +351,8 @@
     {
       "name": "Batata-doce frita",
       "category": "Acompanhamentos",
-      "count": 8,
+      "count": 11,
       "id": "p076"
-    },
-    {
-      "name": "Batata-doce",
-      "category": "Acompanhamentos",
-      "count": 3,
-      "id": "p077"
     },
     {
       "name": "Purê de batata",
@@ -594,7 +486,6 @@
         "p023",
         "p020",
         "p008",
-        "p012",
         "p040",
         "p058",
         "p034",
@@ -615,7 +506,6 @@
         "p044",
         "p016",
         "p027",
-        "p012",
         "p042",
         "p057",
         "p034",
@@ -653,7 +543,7 @@
         "p001",
         "p002",
         "p003",
-        "p059",
+        "p058",
         "p017",
         "p028",
         "p026",
@@ -679,7 +569,7 @@
         "p002",
         "p003",
         "p006",
-        "p059",
+        "p058",
         "p060",
         "p030",
         "p042",
@@ -703,11 +593,11 @@
         "p005",
         "p007",
         "p027",
-        "p018",
+        "p017",
         "p020",
         "p068",
         "p034",
-        "p069",
+        "p070",
         "p039",
         "p083",
         "p084",
@@ -803,14 +693,13 @@
         "p081",
         "p026",
         "p007",
-        "p045",
         "p091",
         "p090",
         "p039",
         "p086",
         "p083",
         "p084",
-        "p077",
+        "p076",
         "p072",
         "p082",
         "p094"
@@ -825,7 +714,6 @@
         "p026",
         "p082",
         "p025",
-        "p045",
         "p042",
         "p068",
         "p039",
@@ -871,7 +759,6 @@
         "p058",
         "p005",
         "p020",
-        "p045",
         "p008",
         "p032",
         "p034",
@@ -888,7 +775,7 @@
       "items": [
         "p002",
         "p004",
-        "p022",
+        "p020",
         "p007",
         "p037",
         "p034",
@@ -899,7 +786,7 @@
         "p080",
         "p088",
         "p081",
-        "p059",
+        "p058",
         "p067",
         "p084",
         "p094"
@@ -911,13 +798,13 @@
         "p001",
         "p002",
         "p003",
-        "p066",
+        "p067",
         "p081",
         "p030",
         "p041",
         "p048",
         "p058",
-        "p036",
+        "p034",
         "p078",
         "p072",
         "p084",
@@ -936,11 +823,10 @@
         "p044",
         "p007",
         "p034",
-        "p012",
         "p091",
         "p090",
         "p039",
-        "p059",
+        "p058",
         "p082",
         "p072",
         "p073",
@@ -957,13 +843,12 @@
         "p002",
         "p003",
         "p034",
-        "p019",
+        "p017",
         "p051",
         "p032",
-        "p038",
         "p075",
         "p068",
-        "p059",
+        "p058",
         "p072",
         "p073",
         "p076",
@@ -984,7 +869,7 @@
         "p007",
         "p070",
         "p078",
-        "p059",
+        "p058",
         "p072",
         "p080",
         "p086",
@@ -1026,7 +911,7 @@
         "p004",
         "p005",
         "p081",
-        "p021",
+        "p020",
         "p058",
         "p067",
         "p034",
@@ -1047,11 +932,11 @@
         "p002",
         "p003",
         "p004",
-        "p009",
+        "p008",
         "p075",
         "p032",
         "p042",
-        "p035",
+        "p034",
         "p080",
         "p072",
         "p081",
@@ -1077,7 +962,6 @@
         "p034",
         "p030",
         "p050",
-        "p012",
         "p095",
         "p093"
       ]
@@ -1092,7 +976,7 @@
         "p026",
         "p007",
         "p044",
-        "p035",
+        "p034",
         "p039",
         "p040",
         "p056",
@@ -1102,7 +986,7 @@
         "p085",
         "p071",
         "p082",
-        "p077",
+        "p076",
         "p072",
         "p081",
         "p093"
@@ -1119,7 +1003,7 @@
         "p017",
         "p025",
         "p049",
-        "p035",
+        "p034",
         "p067",
         "p068",
         "p084",
@@ -1138,12 +1022,11 @@
         "p001",
         "p002",
         "p003",
-        "p038",
         "p007",
         "p030",
         "p034",
         "p052",
-        "p055",
+        "p054",
         "p042",
         "p006",
         "p072",
@@ -1165,14 +1048,14 @@
         "p004",
         "p033",
         "p025",
-        "p010",
+        "p008",
         "p049",
         "p034",
-        "p055",
+        "p054",
         "p058",
         "p087",
         "p073",
-        "p077",
+        "p076",
         "p072",
         "p081",
         "p093"
@@ -1191,7 +1074,7 @@
         "p015",
         "p020",
         "p068",
-        "p066",
+        "p067",
         "p034",
         "p058",
         "p080",
@@ -1235,7 +1118,7 @@
         "p007",
         "p047",
         "p027",
-        "p066",
+        "p067",
         "p034",
         "p092",
         "p082",
@@ -1306,7 +1189,6 @@
         "p020",
         "p078",
         "p071",
-        "p038",
         "p081",
         "p076",
         "p005",
@@ -1354,10 +1236,9 @@
         "p047",
         "p046",
         "p037",
-        "p012",
         "p034",
         "p039",
-        "p059",
+        "p058",
         "p072",
         "p080",
         "p081",
@@ -1376,11 +1257,10 @@
         "p081",
         "p072",
         "p073",
-        "p066",
+        "p067",
         "p058",
         "p034",
-        "p053",
-        "p031",
+        "p054",
         "p014",
         "p041",
         "p007",
@@ -1398,7 +1278,7 @@
         "p003",
         "p026",
         "p007",
-        "p018",
+        "p017",
         "p047",
         "p058",
         "p068",
@@ -1426,7 +1306,7 @@
         "p037",
         "p039",
         "p005",
-        "p035",
+        "p034",
         "p074",
         "p072",
         "p087",
@@ -1434,5 +1314,31 @@
         "p093"
       ]
     }
+  ],
+  "aliases": {
+    "p009": "p008",
+    "p010": "p008",
+    "p012": null,
+    "p018": "p017",
+    "p019": "p017",
+    "p021": "p020",
+    "p022": "p020",
+    "p031": null,
+    "p035": "p034",
+    "p036": "p034",
+    "p038": null,
+    "p045": null,
+    "p053": "p054",
+    "p055": "p054",
+    "p059": "p058",
+    "p066": "p067",
+    "p069": "p070",
+    "p077": "p076"
+  },
+  "defaultIds": [
+    "p034",
+    "p072",
+    "p084",
+    "p093"
   ]
 }
